@@ -1,0 +1,49 @@
+# Shared beginner profile. Keep values portable across Linux and macOS.
+[init]
+    defaultBranch = main
+[core]
+    editor = vi
+    pager = less -FRX
+    autocrlf = input
+[pull]
+    rebase = true
+[fetch]
+    prune = true
+    pruneTags = true
+[rebase]
+    autosquash = true
+    autostash = true
+[merge]
+    conflictstyle = zdiff3
+[color]
+    ui = auto
+    branch = auto
+    diff = auto
+    status = auto
+[diff]
+    algorithm = histogram
+    colorMoved = zebra
+[push]
+    default = simple
+    autoSetupRemote = true
+[tag]
+    sort = version:refname
+[status]
+    showUntrackedFiles = all
+    submoduleSummary = true
+[log]
+    date = iso
+    decorate = short
+[help]
+    autocorrect = 10
+[advice]
+    statusHints = true
+[alias]
+    st = status -sb
+    co = checkout
+    br = branch -vv
+    lg = log --oneline --graph --decorate -20
+    last = log -1 HEAD --stat
+    unstage = restore --staged
+    amend = commit --amend --no-edit
+    sync = pull --rebase --autostash
