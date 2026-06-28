@@ -1,0 +1,33 @@
+# Profile catalog for the beginner Git config.
+# Keep this file parseable by Python tomllib.
+
+[profiles.minimal]
+description = "Only the safe defaults for a first repository."
+pull_rebase = true
+color_ui = "auto"
+init_default_branch = "main"
+fetch_prune = true
+aliases = ["st", "co", "br"]
+
+[profiles.daily]
+description = "Adds graph logs and rebase helpers for everyday work."
+pull_rebase = true
+color_ui = "auto"
+init_default_branch = "main"
+fetch_prune = true
+rebase_autosquash = true
+merge_conflictstyle = "zdiff3"
+aliases = ["lg", "last", "unstage", "amend", "sync"]
+
+[profiles.ci]
+description = "Quiet output for scripted checks and clean clones."
+pull_rebase = true
+color_ui = "never"
+init_default_branch = "main"
+fetch_prune = false
+aliases = []
+
+[exports]
+columns = ["key", "value"]
+default_profile = "daily"
+output = "out/git-config.csv"
