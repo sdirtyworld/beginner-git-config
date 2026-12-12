@@ -11,6 +11,7 @@ bash -n "$ROOT_DIR/bin/git-config-export"
 CSV="$TMP_DIR/out/git-config.csv"
 [[ -s "$CSV" ]]
 grep -Fqx 'pull.rebase,"true"' "$CSV"
+grep -Fqx 'fetch.prune,"true"' "$CSV"
 grep -Fqx 'color.ui,"auto"' "$CSV"
 grep -Fqx 'init.defaultBranch,"main"' "$CSV"
 grep -Fqx 'alias.st,"status -sb"' "$CSV"
